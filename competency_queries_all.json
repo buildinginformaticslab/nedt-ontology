@@ -1,5 +1,5 @@
 {
-  "triples": 1249797,
+  "triples": 1249817,
   "sources": [
     "DT_ontology.ttl",
     "DT_kg.ttl",
@@ -11,7 +11,7 @@
     "CQ1": {
       "description": "Dwelling archetype cohorts per county",
       "rows": 26,
-      "median_ms": 377.17,
+      "median_ms": 382.23,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -35,7 +35,7 @@
     "CQ2": {
       "description": "Building-stock attributes for an archetype",
       "rows": 50,
-      "median_ms": 18.36,
+      "median_ms": 18.52,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -65,7 +65,7 @@
     "CQ3": {
       "description": "Scenario parameters",
       "rows": 1,
-      "median_ms": 2.9,
+      "median_ms": 2.84,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -81,7 +81,7 @@
     "CQ4": {
       "description": "Technology transitions in the scenario",
       "rows": 280,
-      "median_ms": 20.03,
+      "median_ms": 19.1,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -108,7 +108,7 @@
     "CQ5": {
       "description": "Archetype breakdown for an LV station",
       "rows": 100,
-      "median_ms": 473.45,
+      "median_ms": 455.95,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -132,7 +132,7 @@
     "CQ6": {
       "description": "Over-capacity LV stations under the scenario",
       "rows": 3378,
-      "median_ms": 2244.89,
+      "median_ms": 2107.13,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -159,7 +159,7 @@
     "CQ7": {
       "description": "Rooftop PV self-consumption and export by archetype",
       "rows": 60,
-      "median_ms": 7.36,
+      "median_ms": 6.71,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -186,7 +186,7 @@
     "CQ8": {
       "description": "County peak demand, energy and emissions",
       "rows": 26,
-      "median_ms": 5.72,
+      "median_ms": 5.22,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -213,7 +213,7 @@
     "CQ9": {
       "description": "National demand and contributing counties",
       "rows": 26,
-      "median_ms": 5.53,
+      "median_ms": 5.26,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -237,7 +237,7 @@
     "CQ10": {
       "description": "At-risk stations requiring reinforcement",
       "rows": 4071,
-      "median_ms": 2890.68,
+      "median_ms": 2736.6,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -261,7 +261,7 @@
     "CQ11": {
       "description": "Sensitivity of outcomes to a scenario parameter",
       "rows": 2,
-      "median_ms": 5.68,
+      "median_ms": 4.49,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -282,7 +282,7 @@
     "CQ12": {
       "description": "Provenance and assumptions behind a KPI",
       "rows": 100,
-      "median_ms": 8.02,
+      "median_ms": 7.6,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -309,7 +309,7 @@
     "CQ13": {
       "description": "Dwellings assigned to an LV station",
       "rows": 200,
-      "median_ms": 5691.23,
+      "median_ms": 5249.26,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -336,7 +336,7 @@
     "CQ14": {
       "description": "Sum of downstream LV peaks by MV parent",
       "rows": 475,
-      "median_ms": 1375.88,
+      "median_ms": 1349.08,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
@@ -360,7 +360,7 @@
     "CQ15": {
       "description": "Validation observation linked to a modelled profile",
       "rows": 26,
-      "median_ms": 5.59,
+      "median_ms": 5.46,
       "answered": true,
       "skeleton_divergence": null,
       "sample": [
