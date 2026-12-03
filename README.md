@@ -3,7 +3,7 @@
 A modular OWL ontology for the National Energy Digital Twin (NEDT) of the Irish residential energy system.
 
 [![Ontology](https://img.shields.io/badge/format-OWL%2FTurtle-blue)](DT_ontology.ttl)
-[![Version](https://img.shields.io/badge/version-1.4.0-green)](DT_ontology.ttl)
+[![Version](https://img.shields.io/badge/version-1.5.0-green)](DT_ontology.ttl)
 [![SHACL](https://img.shields.io/badge/SHACL-validated-brightgreen)](DT_shapes.ttl)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0-orange)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -68,7 +68,7 @@ URI:     https://example.org/nedt#
 ```
 
 The [NEDT PURL](https://w3id.org/nedt/) resolves to this ontology file, but
-the term IRIs in version 1.4.0 still use `https://example.org/nedt#`.
+the term IRIs in version 1.5.0 still use `https://example.org/nedt#`.
 Resolution of the PURL is not an IRI migration: changing the canonical term
 namespace requires an explicit migration of the ontology, shapes, queries,
 instance graphs and dependent data.

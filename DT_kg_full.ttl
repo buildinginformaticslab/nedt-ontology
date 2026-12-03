@@ -25,12 +25,12 @@
     dct:description "An OWL ontology describing building archetypes, hourly energy profiles, LV-network attribution, scenarios (including rooftop-PV adoption), KPI evaluation and visualisation components of the National Energy Digital Twin (NEDT) for Ireland."@en ;
     dct:issued "2026-04-20T00:00:00+00:00"^^xsd:dateTime ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-07-16T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-12-03T00:00:00+00:00"^^xsd:dateTime ;
     dct:title "National Energy Digital Twin (NEDT) Ontology"@en ;
     rdfs:seeAlso om:,
         <https://www.w3.org/2006/time>,
         <https://www.w3.org/ns/ssn/> ;
-    owl:versionInfo "1.4.0" ;
+    owl:versionInfo "1.5.0" ;
     skos:note "Structurally aligned with Li et al. (2019) EM-KPI ontology and reuses SSN/SOSA for observations, OWL-Time for temporal intervals, OM-2 for units and GeoSPARQL for spatial geometries."@en .
 
 nedt:ArchetypeState a owl:Class ;

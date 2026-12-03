@@ -39,8 +39,8 @@ nedt:layer  a owl:AnnotationProperty ;
                    "James O'Donnell" ;
     dct:description "An OWL ontology describing building archetypes, hourly energy profiles, LV-network attribution, scenarios (including rooftop-PV adoption), KPI evaluation and visualisation components of the National Energy Digital Twin (NEDT) for Ireland."@en ;
     dct:issued     "2026-04-20T00:00:00Z"^^xsd:dateTime ;
-    dct:modified   "2026-07-16T00:00:00Z"^^xsd:dateTime ;
-    owl:versionInfo "1.4.0" ;
+    dct:modified   "2026-12-03T00:00:00Z"^^xsd:dateTime ;
+    owl:versionInfo "1.5.0" ;
     dct:license    <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso   <https://www.w3.org/ns/ssn/> ,
                    <https://www.w3.org/2006/time> ,
@@ -1276,3 +1276,31 @@ nedt:hasAssumptionText a owl:DatatypeProperty ;
 nedt:hasAssumptionBasis a owl:DatatypeProperty ;
     rdfs:domain nedt:ScenarioAssumption ; rdfs:range xsd:string ;
     rdfs:label "assumption basis"@en .
+
+#############################################################
+#  MODULE 14 - Metered energy data
+#
+#  Added 2026-12-03. Electricity smart-meter data are linked to
+#  the individual dwelling; metered gas consumption is published
+#  at Small Area level and is linked there. Both are declared so
+#  that metered data can be attached to the graph; they are not
+#  populated in the released instance graphs.
+#############################################################
+
+nedt:SmartMeter a owl:Class ; rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Smart Meter"@en ;
+    rdfs:comment "Electricity smart meter installed at a dwelling. Its interval consumption readings are sosa:Observation instances linked to the meter by sosa:madeBySensor." ;
+    nedt:layer "DT-model-extension"@en .
+nedt:hasSmartMeter a owl:ObjectProperty ;
+    rdfs:domain nedt:Dwelling ; rdfs:range nedt:SmartMeter ;
+    rdfs:label "has smart meter"@en ;
+    rdfs:comment "Links a dwelling to the electricity smart meter that records its consumption." .
+
+nedt:GasConsumption a owl:Class ; rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Gas Consumption"@en ;
+    rdfs:comment "Metered natural-gas consumption aggregated to a Small Area, as published by the gas network operator." ;
+    nedt:layer "DT-model-extension"@en .
+nedt:hasGasConsumption a owl:ObjectProperty ;
+    rdfs:domain nedt:SmallArea ; rdfs:range nedt:GasConsumption ;
+    rdfs:label "has gas consumption"@en ;
+    rdfs:comment "Links a Small Area to its metered gas consumption observations." .
