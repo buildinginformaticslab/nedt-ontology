@@ -48,7 +48,6 @@ Or upload `DT_ontology.ttl` manually at [service.tib.eu/webvowl](https://service
 | `build_national_cohort_graph.py` | Builds and validates the national (station, archetype) cohort graph from licensed source records; generated graphs are not distributed |
 | `Ontology.ipynb` | Ontology diagram generator (SVG) |
 | `ontology_query.ipynb` | SPARQL query workbench |
-| `DT_ontology_paper.md` | Full ontology specification and design rationale |
 | `scenario1_percatchment.py` | Portable Scenario 1 workflow (`--data-root` for licensed inputs) |
 | `REPRODUCIBILITY.md` | Restricted-data layout, commands and interpretation boundary |
 

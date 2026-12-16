@@ -439,7 +439,7 @@ nedt:Tariff              nedt:layer "DT-model-extension"@en .
 #  v1.1 EXTENSIONS — competency-question driven additions
 #  ----------------------------------------------------------
 #  18 new classes + 14 new properties introduced to answer
-#  CQ1-CQ12 (see DT_ontology_paper.md §8).
+#  CQ1-CQ12.
 #
 #  Refinement vs first draft:
 #    * nedt:UptakeFraction collapsed into the datatype property

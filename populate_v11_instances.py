@@ -4,7 +4,7 @@ Populate example A-Box instances for every v1.1 class in the CDT ontology.
 Purpose
 -------
 Demonstrate the triple patterns required by competency questions CQ1-CQ12
-(DT_ontology_paper.md Appendix A) using one realistic Louth 2035 scenario
+using one realistic Louth 2035 scenario
 run.  The notebook can later replace these examples with per-building
 outputs keyed on the same predicates.
 
