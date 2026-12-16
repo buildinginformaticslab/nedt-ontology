@@ -348,7 +348,7 @@ panel_html = """
 <div id="kg_hint">Click any node to see its properties and links →</div>
 <div id="kg_legend">
   <h4>Contribution layer</h4>
-  <div><span class="sw dot"></span>Core KG framework <span style="color:#777">(Hoare et al. 2026 · BOT · SARAGON · GeoDirectory · OSI)</span></div>
+  <div><span class="sw dot"></span>Core KG framework <span style="color:#777">(Hoare et al. 2026 · BOT · SARGON · GeoDirectory · OSI)</span></div>
   <div><span class="sw dmd"></span>DT model extension <span style="color:#777">(this work — scenarios, profiles, KPIs, PV)</span></div>
 </div>
 <div id="kg_panel">

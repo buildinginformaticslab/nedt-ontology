@@ -10,7 +10,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix saragon: <https://w3id.org/saragon#> .
+@prefix sargon: <http://webprotege.stanford.edu/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
@@ -30,7 +30,7 @@
     rdfs:seeAlso om:,
         <https://www.w3.org/2006/time>,
         <https://www.w3.org/ns/ssn/> ;
-    owl:versionInfo "1.5.1" ;
+    owl:versionInfo "1.5.2" ;
     skos:note "Structurally aligned with Li et al. (2019) EM-KPI ontology and reuses SSN/SOSA for observations, OWL-Time for temporal intervals, OM-2 for units and GeoSPARQL for spatial geometries."@en .
 
 nedt:ArchetypeState a owl:Class ;
@@ -247,7 +247,7 @@ nedt:evaluatesYear a owl:DatatypeProperty ;
 nedt:feeds a owl:ObjectProperty,
         owl:TransitiveProperty ;
     rdfs:label "feeds"@en ;
-    rdfs:comment "Downstream direction of hasUpstreamAsset; aligned in intent with the SARAGON feeds relation." ;
+    rdfs:comment "Downstream direction of hasUpstreamAsset." ;
     rdfs:domain nedt:NetworkAsset ;
     rdfs:range nedt:NetworkAsset ;
     owl:inverseOf nedt:hasUpstreamAsset .
@@ -728,7 +728,7 @@ nedt:isServedBy a owl:FunctionalProperty,
 
 nedt:layer a owl:AnnotationProperty ;
     rdfs:label "contribution layer"@en ;
-    rdfs:comment "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARAGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."@en .
+    rdfs:comment "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."@en .
 
 nedt:listsStation a owl:ObjectProperty ;
     rdfs:label "lists overloaded station"@en ;
@@ -3339,8 +3339,7 @@ nedt:Building a owl:Class ;
 
 nedt:BuildingShare a owl:Class ;
     rdfs:label "Building Share"@en ;
-    rdfs:seeAlso cim:UsagePoint,
-        saragon:hasServiceArea ;
+    rdfs:seeAlso cim:UsagePoint ;
     skos:note "Fractional assignment of buildings to a station; the disaggregated equivalent of enumerating the station's cim:UsagePoint connections."@en ;
     nedt:layer "core-KG-framework"@en .
 
@@ -3416,7 +3415,6 @@ nedt:HPTransition a owl:Class ;
 nedt:HVSubstation a owl:Class ;
     rdfs:label "HV Substation"@en ;
     rdfs:comment "High-voltage (110/220 kV) upstream substation; supports MV-to-HV roll-up." ;
-    rdfs:seeAlso saragon:DistributionNode ;
     rdfs:subClassOf nedt:NetworkAsset ;
     nedt:layer "core-KG-framework"@en .
 
@@ -38591,7 +38589,6 @@ nedt:KPICalculation a owl:Class ;
 nedt:MVFeeder a owl:Class ;
     rdfs:label "MV Feeder"@en ;
     rdfs:comment "Medium-voltage (38 kV) parent network asset; supports LV-to-MV roll-up." ;
-    rdfs:seeAlso saragon:DistributionNode ;
     rdfs:subClassOf nedt:NetworkAsset ;
     nedt:layer "core-KG-framework"@en .
 
@@ -44230,12 +44227,11 @@ inst:Arch_SemiD_F_6_Oilboiler a nedt:Archetype ;
 nedt:LVStation a owl:Class ;
     rdfs:label "LV Substation"@en ;
     rdfs:comment "A low-voltage distribution substation (ESB Networks). Each dwelling is assigned to exactly one station via hull polygon." ;
-    rdfs:seeAlso cim:PowerTransformer,
-        saragon:DistributionNode ;
+    rdfs:seeAlso cim:PowerTransformer ;
     rdfs:subClassOf cim:Substation,
         nedt:NetworkAsset,
-        saragon:Transformer ;
-    skos:closeMatch saragon:Transformer ;
+        sargon:Transformer ;
+    skos:closeMatch sargon:Transformer ;
     skos:note "One-to-one with its MV/LV transformer in the ESB dataset, so the station also stands proxy for cim:PowerTransformer; the station's designed kVA is the transformer's cim:PowerTransformerEnd.ratedS."@en ;
     nedt:layer "core-KG-framework"@en .
 

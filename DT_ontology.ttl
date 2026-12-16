@@ -11,7 +11,8 @@
 @prefix om:   <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
 @prefix geo:     <http://www.opengis.net/ont/geosparql#> .
 @prefix bot:     <https://w3id.org/bot#> .
-@prefix saragon: <https://w3id.org/saragon#> .
+# SARGON (Haghgoo et al. 2020) publishes its own classes in this namespace.
+@prefix sargon: <http://webprotege.stanford.edu/> .
 @prefix cim:     <http://iec.ch/TC57/CIM100#> .
 @prefix osi:     <https://example.org/osi#> .
 @prefix gd:      <https://example.org/geodirectory#> .
@@ -24,7 +25,7 @@
 # -----------------------------------------------------------------
 nedt:layer  a owl:AnnotationProperty ;
     rdfs:label "contribution layer"@en ;
-    rdfs:comment "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARAGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."@en .
+    rdfs:comment "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."@en .
 
 #############################################################
 #  Ontology metadata
@@ -40,7 +41,7 @@ nedt:layer  a owl:AnnotationProperty ;
     dct:description "An OWL ontology describing building archetypes, hourly energy profiles, LV-network attribution, scenarios (including rooftop-PV adoption), KPI evaluation and visualisation components of the National Energy Digital Twin (NEDT) for Ireland."@en ;
     dct:issued     "2026-04-20T00:00:00Z"^^xsd:dateTime ;
     dct:modified   "2026-12-16T00:00:00Z"^^xsd:dateTime ;
-    owl:versionInfo "1.5.1" ;
+    owl:versionInfo "1.5.2" ;
     dct:license    <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso   <https://www.w3.org/ns/ssn/> ,
                    <https://www.w3.org/2006/time> ,
@@ -323,7 +324,7 @@ nedt:hasTariff            a owl:ObjectProperty ; rdfs:domain nedt:ElectricLoad ;
 #    - "core-KG-framework"  : present in the shared utility-aware
 #      knowledge-graph backbone (Hoare, Coffee, Sood, Margaria,
 #      O'Donnell, EC3 2026) or re-used directly from BOT /
-#      SARAGON / GeoDirectory / OSI / GeoSPARQL.
+#      SARGON / GeoDirectory / OSI / GeoSPARQL.
 #    - "DT-model-extension" : contributed by this National Energy
 #      Digital Twin (NEDT) on top of that backbone: scenarios,
 #      hourly profile observations, load calculations, overload
@@ -339,9 +340,8 @@ nedt:hasTariff            a owl:ObjectProperty ; rdfs:domain nedt:ElectricLoad ;
 nedt:County              nedt:layer "core-KG-framework"@en ;
     rdfs:seeAlso osi:County , gd:GeoAddress .
 nedt:LVStation           nedt:layer "core-KG-framework"@en ;
-    rdfs:subClassOf saragon:Transformer ;
-    skos:closeMatch saragon:Transformer ;
-    rdfs:seeAlso saragon:DistributionNode .
+    rdfs:subClassOf sargon:Transformer ;
+    skos:closeMatch sargon:Transformer .
 nedt:HullPolygon         nedt:layer "core-KG-framework"@en ;
     rdfs:seeAlso geo:Geometry .
 nedt:Archetype           nedt:layer "core-KG-framework"@en ;
@@ -349,8 +349,7 @@ nedt:Archetype           nedt:layer "core-KG-framework"@en ;
 nedt:ArchetypeDescriptor nedt:layer "core-KG-framework"@en .
 nedt:GeoLocation         nedt:layer "core-KG-framework"@en ;
     rdfs:seeAlso geo:Feature .
-nedt:BuildingShare       nedt:layer "core-KG-framework"@en ;
-    rdfs:seeAlso saragon:hasServiceArea .
+nedt:BuildingShare       nedt:layer "core-KG-framework"@en .
 nedt:Stakeholder         nedt:layer "core-KG-framework"@en .
 nedt:DatumSource         nedt:layer "core-KG-framework"@en .
 
@@ -882,12 +881,10 @@ nedt:SmallArea        a owl:Class ; rdfs:subClassOf geo:Feature ;
 # ---- Network hierarchy above the LV station -------------------------------
 
 nedt:MVFeeder         a owl:Class ; rdfs:label "MV Feeder"@en ;
-    rdfs:comment "Medium-voltage (38 kV) parent network asset; supports LV-to-MV roll-up." ;
-    rdfs:seeAlso saragon:DistributionNode .
+    rdfs:comment "Medium-voltage (38 kV) parent network asset; supports LV-to-MV roll-up." .
 
 nedt:HVSubstation     a owl:Class ; rdfs:label "HV Substation"@en ;
-    rdfs:comment "High-voltage (110/220 kV) upstream substation; supports MV-to-HV roll-up." ;
-    rdfs:seeAlso saragon:DistributionNode .
+    rdfs:comment "High-voltage (110/220 kV) upstream substation; supports MV-to-HV roll-up." .
 
 # ---- Heating and mobility technology states ------------------------------
 
@@ -991,7 +988,7 @@ nedt:feeds            a owl:ObjectProperty , owl:TransitiveProperty ;
     owl:inverseOf nedt:hasUpstreamAsset ;
     rdfs:domain nedt:NetworkAsset ; rdfs:range nedt:NetworkAsset ;
     rdfs:label "feeds"@en ;
-    rdfs:comment "Downstream direction of hasUpstreamAsset; aligned in intent with the SARAGON feeds relation." .
+    rdfs:comment "Downstream direction of hasUpstreamAsset." .
 
 nedt:hasServiceArea   a owl:ObjectProperty ;
     rdfs:domain nedt:LVStation ; rdfs:range geo:Feature ;

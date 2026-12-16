@@ -96,11 +96,10 @@ const BPMN_XML = `<?xml version="1.0" encoding="UTF-8"?>
     <bpmn:textAnnotation id="Legend_1">
       <bpmn:text>Alignment axioms already in DT_ontology.ttl (v1.2):
 • nedt:Archetype         rdfs:seeAlso         bot:Building, gd:Building
-• nedt:LVStation         owl:equivalentClass  saragon:Transformer
+• nedt:LVStation         owl:equivalentClass  sargon:Transformer
 • nedt:County            rdfs:seeAlso         osi:County, gd:GeoAddress
 • nedt:HullPolygon       rdfs:seeAlso         geo:Geometry
 • nedt:GeoLocation       rdfs:seeAlso         geo:Feature
-• nedt:BuildingShare     rdfs:seeAlso         saragon:hasServiceArea
 • nedt:DTRun             rdfs:subClassOf      prov:Activity
 • nedt:SensitivityRun    rdfs:subClassOf      prov:Activity
 • nedt:ScenarioAssumption rdfs:subClassOf     prov:Entity
@@ -148,7 +147,7 @@ const BPMN_XML = `<?xml version="1.0" encoding="UTF-8"?>
     <bpmn:subProcess id="T7" name="LV-node flexibility &amp; DR capacity (v1.2) — CQ15"/>
 
     <bpmn:task id="D1" name="BOT"/>
-    <bpmn:task id="D2" name="SARAGON"/>
+    <bpmn:task id="D2" name="SARGON"/>
     <bpmn:task id="D3" name="SAREF4ENER"/>
     <bpmn:task id="D4" name="GeoDirectory"/>
     <bpmn:task id="D5" name="OSi"/>
@@ -335,7 +334,7 @@ const MATRIX = {
   cqs: ['CQ1','CQ2','CQ3','CQ4','CQ5','CQ6','CQ7','CQ8','CQ9','CQ10','CQ11','CQ12','CQ13','CQ14','CQ15'],
   rows: [
     { label: 'BOT',                       data: [1,0,0,1,1,0,0,0,0,0,0,0, 0,0,0] },
-    { label: 'SARAGON / SAREF4ENER',      data: [0,1,0,1,2,1,1,1,0,1,0,0, 0,0,1] },
+    { label: 'SARGON / SAREF4ENER',      data: [0,1,0,1,2,1,1,1,0,1,0,0, 0,0,1] },
     { label: 'GeoDirectory / OSi',        data: [2,0,0,0,2,0,0,2,2,2,0,0, 1,1,0] },
     { label: 'GeoSPARQL',                 data: [1,0,0,0,2,0,0,2,2,2,0,0, 1,1,0] },
     { label: 'QUDT',                      data: [0,0,0,0,0,1,0,1,1,0,0,0, 1,0,1] },

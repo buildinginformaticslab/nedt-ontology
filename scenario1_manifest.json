@@ -21,7 +21,7 @@
     },
     {
       "path": "verify_release.py",
-      "sha256": "26eeda00809176e07e864e19bc981f2fc68e247903b68499b86c5333664948a7"
+      "sha256": "e8fd3eaa52ad450fe0a2f7ae2d242b641ddf51349adb516ea6275aa7b8d9c754"
     },
     {
       "path": "results/scenario1/lv_scenario1.csv",
@@ -45,7 +45,7 @@
     },
     {
       "path": "DT_ontology.ttl",
-      "sha256": "1b9596179bc4f95fce66c78d6144b322bfbe5ba172b92360c10bf521bcba47cb"
+      "sha256": "b7f17906b96a8e99eefbcc89ec44350ed893c6e6b09760043b710f5bf638edf9"
     },
     {
       "path": "DT_shapes.ttl",
@@ -65,7 +65,7 @@
     },
     {
       "path": "results/scenario1/competency_queries.json",
-      "sha256": "9fe46b00abaf391f997ab21579cae92fbf013ad540f31fa357a736acd2efd56e"
+      "sha256": "c5ae5f4de1b90de2823aacb905123ef00dfd0763c8239f21c3bd8db95f345192"
     }
   ],
   "commands": [

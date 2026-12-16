@@ -11531,9 +11531,6 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://w3id.org/saragon#hasServiceArea"
-      },
-      {
         "@id": "http://iec.ch/TC57/CIM100#UsagePoint"
       }
     ],
@@ -40337,11 +40334,6 @@
       {
         "@language": "en",
         "@value": "HV Substation"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://w3id.org/saragon#DistributionNode"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
@@ -77225,15 +77217,12 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://w3id.org/saragon#DistributionNode"
-      },
-      {
         "@id": "http://iec.ch/TC57/CIM100#PowerTransformer"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/saragon#Transformer"
+        "@id": "http://webprotege.stanford.edu/Transformer"
       },
       {
         "@id": "http://iec.ch/TC57/CIM100#Substation"
@@ -77244,7 +77233,7 @@
     ],
     "http://www.w3.org/2004/02/skos/core#closeMatch": [
       {
-        "@id": "https://w3id.org/saragon#Transformer"
+        "@id": "http://webprotege.stanford.edu/Transformer"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#note": [
@@ -101597,7 +101586,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARAGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."
+        "@value": "One of: 'core-KG-framework' (exists in the utility-aware KG of Hoare et al. 2026 and associated standard ontologies such as BOT / SARGON / GeoDirectory / OSI) or 'DT-model-extension' (contributed by this National Energy Digital Twin)."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -110586,7 +110575,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "Downstream direction of hasUpstreamAsset; aligned in intent with the SARAGON feeds relation."
+        "@value": "Downstream direction of hasUpstreamAsset."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
@@ -115020,7 +115009,7 @@
     ],
     "http://www.w3.org/2002/07/owl#versionInfo": [
       {
-        "@value": "1.5.1"
+        "@value": "1.5.2"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#note": [
@@ -148994,11 +148983,6 @@
       {
         "@language": "en",
         "@value": "MV Feeder"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://w3id.org/saragon#DistributionNode"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [

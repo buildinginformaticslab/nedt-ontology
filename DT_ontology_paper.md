@@ -67,7 +67,7 @@ The eight-stage methodology that delivers the NEDT — CQ elicitation, reuse sur
 | GeoSPARQL (OGC) | `geo:Feature`, `geo:Geometry` |
 | DCT | `dct:identifier`, `dct:title`, `dct:creator` |
 | BOT (W3C-CG) | `bot:Building` (re-used for the dwelling level of `cdt:Archetype`) |
-| SARAGON | `saragon:Transformer` (`owl:equivalentClass cdt:LVStation`), `saragon:DistributionNode`, `saragon:hasServiceArea` |
+| SARGON | `sargon:Transformer` (`owl:equivalentClass cdt:LVStation`) |
 | GeoDirectory (An Post / OSi) | `gd:GeoAddress`, `gd:Building` (re-used at the dwelling / county anchor) |
 | OSi | `osi:County` |
 
@@ -75,7 +75,7 @@ The eight-stage methodology that delivers the NEDT — CQ elicitation, reuse sur
 
 The NEDT ontology is explicitly layered against the **utility-aware knowledge-graph (UA-KG)** framework of Hoare, Coffee, Sood, Margaria & O'Donnell (EC3 2026), which federates GeoDirectory, SEAI BER, CSO SAPS and OSi/OSNI through a shared core-context spine (DDIM-brokered, `owl:sameAs` horizontal, `owl:part-of` vertical). Every class in `cdt:` therefore carries a `cdt:layer` annotation (an `owl:AnnotationProperty`) whose value is one of:
 
-- **`core-KG-framework`** — the class already exists in the UA-KG backbone or in an aligned standard ontology (BOT, SARAGON, GeoSPARQL, GeoDirectory, OSi). For these classes, `owl:equivalentClass` or `rdfs:seeAlso` cross-references are asserted so that an OWL reasoner can federate the two graphs.
+- **`core-KG-framework`** — the class already exists in the UA-KG backbone or in an aligned standard ontology (BOT, SARGON, GeoSPARQL, GeoDirectory, OSi). For these classes, `owl:equivalentClass` or `rdfs:seeAlso` cross-references are asserted so that an OWL reasoner can federate the two graphs.
 - **`DT-model-extension`** — the class is contributed by this work and would not appear in a purely UA-KG deployment.
 
 Table 1 summarises the split across the ten NEDT modules.
@@ -86,7 +86,7 @@ Table 1 summarises the split across the ten NEDT modules.
 | Archetype | `Archetype` (≡ `bot:Building` / `gd:Building`), `ArchetypeDescriptor` | `ArchetypeCount`, `ProfileKey`, `BERFallbackRule`, `TransitionKey` |
 | Scenario | — | `Scenario`, `HPScenario`, `EVScenario`, `EVMode`, `HPTransition`, `TransitionLedger`, `LargestRemainderAlloc`, `PVAdoptionScenario` |
 | Energy Load | — | `EnergyLoad`, `ElectricLoad`, `HeatLoad`, `NetLoad`, `CO2Emission`, `LoadMetric`, `LoadCalculation`, `HourlyProfile`, `EVProfile`, `DeltaSeries` |
-| LV Network | `LVStation` (≡ `saragon:Transformer`), `HullPolygon` (↔ `geo:Geometry` / `saragon:hasServiceArea`), `BuildingShare` | `StationCapacity`, `StationLoad`, `Utilisation`, `UtilisationStatus` |
+| LV Network | `LVStation` (≡ `sargon:Transformer`), `HullPolygon` (↔ `geo:Geometry`), `BuildingShare` | `StationCapacity`, `StationLoad`, `Utilisation`, `UtilisationStatus` |
 | Attribution | — | `OverloadedStation`, `OverloadAttribution`, `ContribRank`, `DominantDriver`, `RiskTable`, `StationTransition`, `TopTransitions` |
 | Heat Density | — | `HeatDensityGDF`, `HeatFuelComponent`, `HeatDensity`, `CountySummary` |
 | Visualisation | — | `FigCollector`, `DeckGLMap`, `ChartJSChart`, `HTMLReport`, `ReportSection`, `ColourPalette` |
@@ -95,7 +95,7 @@ Table 1 summarises the split across the ten NEDT modules.
 
 **Tallies.** 9 classes (13 %) are re-used from the UA-KG core; 59 classes (87 %) are NEDT extensions. The instance viewer (`DT_kg_viewer.html`) renders the two layers with distinct colour and shape (blue dots = core KG framework; orange diamonds = DT extension) and a fixed legend, so that reviewers can see at a glance which part of the graph is novel to this paper and which part is inherited from the shared Irish digital-twin fabric.
 
-**Why this matters.** The UA-KG paper establishes a minimum-viable, utility-aware backbone for the Irish residential sector: buildings, addresses, meters, LV transformers and their service areas. The NEDT ontology layers on top of that backbone the **simulation, scenario, attribution, KPI and visualisation semantics** needed to answer county-scale policy questions about heat pumps, EVs and rooftop PV. Keeping the two layers explicit means the NEDT schema remains compatible with any downstream consumer that speaks BOT / SARAGON / GeoDirectory, while also being publishable as a stand-alone FAIR research object.
+**Why this matters.** The UA-KG paper establishes a minimum-viable, utility-aware backbone for the Irish residential sector: buildings, addresses, meters, LV transformers and their service areas. The NEDT ontology layers on top of that backbone the **simulation, scenario, attribution, KPI and visualisation semantics** needed to answer county-scale policy questions about heat pumps, EVs and rooftop PV. Keeping the two layers explicit means the NEDT schema remains compatible with any downstream consumer that speaks BOT / SARGON / GeoDirectory, while also being publishable as a stand-alone FAIR research object.
 
 ## 5. Use cases
 
@@ -148,17 +148,17 @@ Following Grüninger & Fox (1995), the ontology is scoped and evaluated against 
 
 ## 9. Gap analysis — existing ontologies vs. competency questions
 
-NEDT does not attempt to re-invent the utility-aware knowledge-graph backbone. Each CQ is first mapped against coverage offered by existing standard ontologies (BOT, SARAGON / SAREF4ENER, GeoDirectory, OSi, GeoSPARQL, QUDT, OWL-Time, PROV-O). Only where those ontologies cannot answer a CQ does NEDT contribute a new class or property.
+NEDT does not attempt to re-invent the utility-aware knowledge-graph backbone. Each CQ is first mapped against coverage offered by existing standard ontologies (BOT, SARGON / SAREF4ENER, GeoDirectory, OSi, GeoSPARQL, QUDT, OWL-Time, PROV-O). Only where those ontologies cannot answer a CQ does NEDT contribute a new class or property.
 
 Legend: ● full (s=2) · ◐ partial (s=1) · ○ none (s=0). Row `% coverage` is `Σs / (2 × n_CQ) × 100` with `n_CQ = 15` (max 30 score points per row, including CQ13–15 added in v1.2). Earlier drafts over-credited QUDT and OWL-Time as "full" on every CQ involving units or time; the revised scoring below tests substantive contribution to the CQ (not mere re-use of a datatype).
 
-| CQ | BOT | SARAGON / SAREF4ENER | GeoDirectory / OSi | GeoSPARQL | QUDT | OWL-Time | PROV-O | Best-of existing | Gap filled by NEDT |
+| CQ | BOT | SARGON / SAREF4ENER | GeoDirectory / OSi | GeoSPARQL | QUDT | OWL-Time | PROV-O | Best-of existing | Gap filled by NEDT |
 |----|-----|----------------------|--------------------|-----------|------|----------|--------|------------------|--------------------|
 | CQ1 | ◐ topology | ○ | ● address, admin area | ◐ | ○ | ○ | ○ | ● | typed archetype descriptors (BER, dwelling, period) |
 | CQ2 | ○ | ◐ undifferentiated load | ○ | ○ | ○ | ◐ interval | ○ | ◐ | end-use-typed load decomposition |
 | CQ3 | ○ | ○ | ○ | ○ | ○ | ◐ instant | ◐ | ◐ | scenario parameter + transition ledger |
 | CQ4 | ◐ | ◐ no netting | ○ | ○ | ○ | ◐ | ○ | ◐ | PV-netted load (`cdt:NetLoad`) + end-use composition |
-| CQ5 | ◐ | ● transformer / service area | ● | ● | ○ | ◐ | ○ | ● | `cdt:LVAggregation` + alignment to `saragon:Transformer` |
+| CQ5 | ◐ | ● transformer | ● | ● | ○ | ◐ | ○ | ● | `cdt:LVAggregation` + alignment to `sargon:Transformer` |
 | CQ6 | ○ | ◐ nameplate only | ○ | ○ | ◐ kW unit | ◐ | ○ | ◐ | overload-event + end-use attribution |
 | CQ7 | ○ | ◐ generation only | ○ | ○ | ○ | ◐ | ○ | ◐ | self-consumption / export / reverse-flow KPI values |
 | CQ8 | ○ | ◐ | ● county boundary | ● | ◐ MW unit | ◐ | ○ | ● | county-scoped KPI + end-use split |
@@ -178,7 +178,7 @@ The seven gap clusters are:
 1. **Irish-specific archetype semantics** — BOT provides topology; no standard ontology types BER classes, SEAI dwelling types, or construction-period bands.
 2. **End-use load decomposition & PV netting** — SAREF4ENER gives monolithic consumption and generation; it does not decompose load into space-heat, DHW, appliance, cooking, lighting, EV and HP-replacement components keyed to an archetype.
 3. **Scenario / transition ledger** — SAREF4ENER models energy systems, not uptake trajectories. NEDT contributes `cdt:Scenario`, `cdt:TransitionLedger`, `cdt:UptakeFraction`, `cdt:ScenarioParameter`.
-4. **LV aggregation and causal attribution** — SARAGON describes the asset and its service area; it does not describe which archetypes caused which feeder to exceed capacity in which hour. NEDT contributes `cdt:LVAggregation`, `cdt:OverloadEvent`, `cdt:EndUseContribution`.
+4. **LV aggregation and causal attribution** — SARGON describes the asset; it does not describe which archetypes caused which feeder to exceed capacity in which hour. NEDT contributes `cdt:LVAggregation`, `cdt:OverloadEvent`, `cdt:EndUseContribution`.
 5. **Administrative-area KPIs** — OSi / GeoDirectory provide geography; NEDT ties energy KPIs to counties, scenarios and years via `cdt:CountyKPI`, `cdt:CoincidentPeak`, `cdt:ReinforcementNeed`, etc.
 6. **Heat-density & district-heating viability (CQ13–CQ14)** — no reused ontology connects annual thermal demand (kWh/m²·yr) to administrative clusters nor encodes a viability verdict. NEDT contributes `cdt:HeatDensity`, `cdt:ThermalDemandCluster`, `cdt:DHViabilityKPI`, `cdt:GroupHeatingCandidate` and the `clusterCompactness` / `viabilityThreshold_kWh_per_m2_yr` / `isDHViable` properties. The threshold literal carries provenance back to the EU Heat Roadmap 4 assumption.
 7. **LV-node flexibility (CQ15)** — SAREF4ENER models a shiftable-load profile at *device* scale; it does not carry an LV-node flexibility KPI or demand-response capacity scoped to county / scenario / year. NEDT contributes `cdt:FlexibleLoad` (⊑ `cdt:EndUseLoad`), `cdt:FlexibilityKPI` and `cdt:DemandResponseCapacity`.
