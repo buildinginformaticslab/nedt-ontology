@@ -10648,11 +10648,6 @@
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://example.org/nedt#ScenarioParameter"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
@@ -99133,7 +99128,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "https://example.org/nedt#EVProfile"
+        "@id": "https://example.org/nedt#HourlyProfile"
       }
     ]
   },

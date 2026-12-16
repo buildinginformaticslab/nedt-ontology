@@ -180,7 +180,7 @@ If you use this ontology, please cite:
 
 ```
 Sood, D., Hoare, C., Coffee, S., O'Donnell, J. (2026).
-A Knowledge-Graph Framework for Transformer-Level Planning under
-Residential Technology-Adoption Scenarios. Manuscript in preparation.
+A knowledge graph framework for peak-hour transformer capacity screening to
+enable low-carbon residential technology adoption. Manuscript in preparation.
 https://github.com/buildinginformaticslab/nedt-ontology
 ```

@@ -264,7 +264,6 @@ nedt:flexibilityKW a owl:DatatypeProperty ;
 
 nedt:forArchetype a owl:ObjectProperty ;
     rdfs:label "for archetype"@en ;
-    rdfs:domain nedt:ScenarioParameter ;
     rdfs:range nedt:Archetype .
 
 nedt:forCounty a owl:ObjectProperty ;
@@ -786,7 +785,7 @@ nedt:requiresAssetAudit a owl:DatatypeProperty ;
 nedt:resolvesTo a owl:ObjectProperty ;
     rdfs:label "resolves to profile"@en ;
     rdfs:domain nedt:ProfileKey ;
-    rdfs:range nedt:EVProfile .
+    rdfs:range nedt:HourlyProfile .
 
 nedt:scenarioStateOf a owl:ObjectProperty ;
     rdfs:label "scenario state of station"@en ;

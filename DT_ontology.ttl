@@ -269,7 +269,7 @@ nedt:grantFundingEUR      a owl:DatatypeProperty ; rdfs:domain nedt:SEAIGrantRec
 # Archetype ↔ ProfileKey ↔ EVProfile
 nedt:hasProfileKey        a owl:ObjectProperty ; rdfs:domain nedt:Archetype   ; rdfs:range nedt:ProfileKey ;
     rdfs:label "has profile key"@en .
-nedt:resolvesTo           a owl:ObjectProperty ; rdfs:domain nedt:ProfileKey  ; rdfs:range nedt:EVProfile ;
+nedt:resolvesTo           a owl:ObjectProperty ; rdfs:domain nedt:ProfileKey  ; rdfs:range nedt:HourlyProfile ;
     rdfs:label "resolves to profile"@en .
 
 # Attribution connectors
@@ -532,7 +532,7 @@ nedt:endUse               a owl:DatatypeProperty ; rdfs:domain nedt:EndUseLoad ;
     rdfs:comment "Enumerated end-use tag: space_heat | dhw | appliance | lighting | cooking | ev | hp_replace."@en .
 nedt:hasScenarioParameter a owl:ObjectProperty ; rdfs:domain nedt:Scenario ; rdfs:range nedt:ScenarioParameter ;
     rdfs:label "has scenario parameter"@en .
-nedt:forArchetype         a owl:ObjectProperty ; rdfs:domain nedt:ScenarioParameter ; rdfs:range nedt:Archetype ;
+nedt:forArchetype         a owl:ObjectProperty ; rdfs:range nedt:Archetype ;
     rdfs:label "for archetype"@en .
 nedt:forYear              a owl:DatatypeProperty ; rdfs:domain nedt:ScenarioParameter ; rdfs:range xsd:integer ;
     rdfs:label "for year"@en .
