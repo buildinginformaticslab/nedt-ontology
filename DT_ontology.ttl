@@ -39,8 +39,8 @@ nedt:layer  a owl:AnnotationProperty ;
                    "James O'Donnell" ;
     dct:description "An OWL ontology describing building archetypes, hourly energy profiles, LV-network attribution, scenarios (including rooftop-PV adoption), KPI evaluation and visualisation components of the National Energy Digital Twin (NEDT) for Ireland."@en ;
     dct:issued     "2026-04-20T00:00:00Z"^^xsd:dateTime ;
-    dct:modified   "2026-12-03T00:00:00Z"^^xsd:dateTime ;
-    owl:versionInfo "1.5.0" ;
+    dct:modified   "2026-12-16T00:00:00Z"^^xsd:dateTime ;
+    owl:versionInfo "1.5.1" ;
     dct:license    <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:seeAlso   <https://www.w3.org/ns/ssn/> ,
                    <https://www.w3.org/2006/time> ,
